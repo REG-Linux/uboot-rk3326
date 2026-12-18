@@ -41,7 +41,11 @@ jobs:
 
       - name: Clone U-Boot repository
         run: |
-          git clone --depth=1 -b RK3326 https://github.com/ROCKNIX/hardkernel-uboot.git u-boot
+          # Pinned: the RK3326 branch head that v0.0.1 was built from.
+          UBOOT_COMMIT=611716febddb824a7203d0d3b5d399608a54ccf6
+          git init -q u-boot
+          git -C u-boot fetch -q --depth=1 https://github.com/ROCKNIX/hardkernel-uboot.git "$UBOOT_COMMIT"
+          git -C u-boot checkout -q FETCH_HEAD
 
       - name: Build U-Boot
         working-directory: u-boot
